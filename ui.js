@@ -85,7 +85,7 @@ function inspectSheets(){
   for(let i=0;i<style.length;i++){const k=style[i];if(k.startsWith('--')&&/color|font|border|background|accent|shadow|anarchy/i.test(k)){const v=style.getPropertyValue(k).trim();if(!/url\s*\(/i.test(v))variables[k]=v;}}
   return {root:describe(root),elementsScanned:elements.length,truncated:root.querySelectorAll('*').length>=6000,variables,groups:[...groups.values()]};
  });
- const report={version:'0.4.1',foundry:game.version,system:game.system.id,systemVersion:game.system.version,profile:get('profile'),characterTheme:get('character'),sheets};
+ const report={version:game.modules.get(ID).version,foundry:game.version,system:game.system.id,systemVersion:game.system.version,profile:get('profile'),characterTheme:get('character'),sheets};
  const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='anarchy-sheet-inspector.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  ui.notifications.info('Diagnostic exporté : '+sheets.length+' fiche(s).');
