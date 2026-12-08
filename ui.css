@@ -25,14 +25,27 @@ body.anarchy-chromatic.anarchy-clean #sidebar :is(h1,h2,h3,h4) {font-family:syst
 body.anarchy-chromatic.anarchy-clean #sidebar :is(.sidebar-tab,.directory-list) {background-image:none;}
 @media (prefers-reduced-motion:no-preference) {body.anarchy-chromatic.anarchy-motion :is(#sidebar-tabs,#hotbar,#controls,.scene-controls) :is(button,.control,.macro,.scene-control,.tool) {transition:box-shadow .16s ease,border-color .16s ease,color .16s ease;}}
 
-/* Immersive Desktop: hide native chrome only; never hide dialogs or canvas. */
-#anarchy-desktop {position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;padding:5px 8px;background:#050608ed;border:1px solid var(--a-line);border-radius:5px;box-shadow:var(--a-glow);color:var(--a-accent);font:12px system-ui,sans-serif;max-width:95vw;flex-wrap:wrap;justify-content:center;}
-#anarchy-desktop .anarchy-brand {font-weight:700;letter-spacing:1px;margin-right:6px;}
-#anarchy-desktop :is(button,select) {width:auto;min-width:0;height:28px;line-height:normal;padding:3px 8px;background:#101419;color:var(--a-accent);border:1px solid var(--a-line);border-radius:3px;font:12px system-ui,sans-serif;}
-#anarchy-desktop button[hidden] {display:none;}
-#anarchy-desktop :is(button,select):focus-visible {outline:2px solid var(--a-accent);}
-body.anarchy-chromatic[data-anarchy-desktop="immersion"]:not(.anarchy-revealed) :is(#controls,#scene-controls,#navigation) {visibility:hidden!important;pointer-events:none!important;}
-body.anarchy-chromatic[data-anarchy-desktop="immersion"].anarchy-hide-macros:not(.anarchy-revealed) #hotbar {visibility:hidden!important;pointer-events:none!important;}
-body.anarchy-chromatic[data-anarchy-desktop="cinema"]:not(.anarchy-revealed) :is(#controls,#scene-controls,#navigation,#sidebar,#hotbar,#players,#player-list,#chat-notifications) {visibility:hidden!important;pointer-events:none!important;}
-body.anarchy-chromatic[data-anarchy-desktop="cinema"]:not(.anarchy-revealed) #anarchy-desktop {opacity:.35;top:4px;}
-body.anarchy-chromatic[data-anarchy-desktop="cinema"] #anarchy-desktop:is(:hover,:focus-within) {opacity:1;}
+
+/* Single reversible cinematic control */
+#anarchy-desktop {position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;width:auto;min-width:0;height:28px;padding:3px 12px;background:#050608ed;color:var(--a-accent);border:1px solid var(--a-line);border-radius:4px;box-shadow:var(--a-glow);font:12px system-ui,sans-serif;line-height:normal;}
+#anarchy-desktop:focus-visible {outline:2px solid var(--a-accent);}
+body.anarchy-chromatic[data-anarchy-desktop="cinema"] :is(#controls,#scene-controls,#navigation,#sidebar,#hotbar,#players,#player-list,#chat-notifications) {visibility:hidden!important;pointer-events:none!important;}
+body.anarchy-chromatic[data-anarchy-desktop="cinema"] #anarchy-desktop {opacity:.35;}
+body.anarchy-chromatic[data-anarchy-desktop="cinema"] #anarchy-desktop:is(:hover,:focus-visible) {opacity:1;}
+/* Character Experience: presentation only, scoped to actor sheets. */
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) {
+ --color-text-primary:var(--a-text);--color-text-secondary:var(--a-muted);
+ --color-border-light-primary:var(--a-line);--color-border-highlight:var(--a-accent);
+ --color-shadow-highlight:var(--a-accent);color:var(--a-text);font-family:system-ui,sans-serif;
+}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.window-content,.sheet-body,.sheet-header,.tab,.tabs,.sheet-tabs) {background-color:#090b0e;background-image:none;color:var(--a-text);}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(h1,h2,h3,h4,.section-header,.items-header) {font-family:system-ui,sans-serif;text-shadow:none;color:var(--a-accent);background-image:none;}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.tabs,.sheet-tabs) {border-color:var(--a-line);}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.tabs,.sheet-tabs) :is(a,button,.item) {color:var(--a-muted);font-family:system-ui,sans-serif;text-shadow:none;}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.tabs,.sheet-tabs) :is(.active,[aria-selected=true]) {color:var(--a-accent);box-shadow:inset 0 -2px var(--a-accent);}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {background:#11151a;color:var(--a-text);border-color:#39434c;border-radius:3px;font-family:system-ui,sans-serif;}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(input,select,textarea,button,a):focus-visible {outline:2px solid var(--a-accent);outline-offset:1px;}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.profile-img,.portrait,.sheet-header img[data-edit="img"]) {border:1px solid var(--a-line);border-radius:5px;box-shadow:var(--a-glow);}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.items-list,.inventory-list) .item {border-bottom:1px solid #29313a;}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.items-list,.inventory-list) .item:hover {background-color:rgba(var(--a-rgb),.06);}
+body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.items-list,.inventory-list) .item img {border-radius:3px;}
