@@ -24,3 +24,15 @@ body.anarchy-chromatic.anarchy-clean :is(.application,.app.window-app) > .window
 body.anarchy-chromatic.anarchy-clean #sidebar :is(h1,h2,h3,h4) {font-family:system-ui,sans-serif;color:var(--a-accent);text-shadow:none;}
 body.anarchy-chromatic.anarchy-clean #sidebar :is(.sidebar-tab,.directory-list) {background-image:none;}
 @media (prefers-reduced-motion:no-preference) {body.anarchy-chromatic.anarchy-motion :is(#sidebar-tabs,#hotbar,#controls,.scene-controls) :is(button,.control,.macro,.scene-control,.tool) {transition:box-shadow .16s ease,border-color .16s ease,color .16s ease;}}
+
+/* Immersive Desktop: hide native chrome only; never hide dialogs or canvas. */
+#anarchy-desktop {position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;padding:5px 8px;background:#050608ed;border:1px solid var(--a-line);border-radius:5px;box-shadow:var(--a-glow);color:var(--a-accent);font:12px system-ui,sans-serif;max-width:95vw;flex-wrap:wrap;justify-content:center;}
+#anarchy-desktop .anarchy-brand {font-weight:700;letter-spacing:1px;margin-right:6px;}
+#anarchy-desktop :is(button,select) {width:auto;min-width:0;height:28px;line-height:normal;padding:3px 8px;background:#101419;color:var(--a-accent);border:1px solid var(--a-line);border-radius:3px;font:12px system-ui,sans-serif;}
+#anarchy-desktop button[hidden] {display:none;}
+#anarchy-desktop :is(button,select):focus-visible {outline:2px solid var(--a-accent);}
+body.anarchy-chromatic[data-anarchy-desktop="immersion"]:not(.anarchy-revealed) :is(#controls,#scene-controls,#navigation) {visibility:hidden!important;pointer-events:none!important;}
+body.anarchy-chromatic[data-anarchy-desktop="immersion"].anarchy-hide-macros:not(.anarchy-revealed) #hotbar {visibility:hidden!important;pointer-events:none!important;}
+body.anarchy-chromatic[data-anarchy-desktop="cinema"]:not(.anarchy-revealed) :is(#controls,#scene-controls,#navigation,#sidebar,#hotbar,#players,#player-list,#chat-notifications) {visibility:hidden!important;pointer-events:none!important;}
+body.anarchy-chromatic[data-anarchy-desktop="cinema"]:not(.anarchy-revealed) #anarchy-desktop {opacity:.35;top:4px;}
+body.anarchy-chromatic[data-anarchy-desktop="cinema"] #anarchy-desktop:is(:hover,:focus-within) {opacity:1;}
