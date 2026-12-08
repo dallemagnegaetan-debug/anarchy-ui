@@ -1,32 +1,26 @@
 const ID='anarchy-ui';
-let revealed=false;
 const get=k=>game.settings.get(ID,k);
 const set=(k,v)=>game.settings.set(ID,k,v).catch(e=>{console.error(ID,e);ui.notifications.error("Anarchy UI : réglage non enregistré.");});
+function toggle(){return set('desktop',get('desktop')==='cinema'?'standard':'cinema');}
 function desktop(){
- const b=document.body, enabled=get('enabled');
- const mode=enabled?get('desktop'):'standard';
- b.dataset.anarchyDesktop=mode;
- b.classList.toggle('anarchy-revealed',revealed);
- b.classList.toggle('anarchy-hide-macros',enabled&&get('hideMacros'));
- let bar=document.getElementById('anarchy-desktop');
- if(!enabled){bar?.remove();return;}
- if(!bar){
-  bar=document.createElement('nav');bar.id='anarchy-desktop';bar.setAttribute('aria-label','Anarchy Desktop');
-  const label=document.createElement('span');label.className='anarchy-brand';label.textContent='ANARCHY 2080';bar.append(label);
-  const modes=document.createElement('select');modes.setAttribute('aria-label','Mode affichage');
-  for(const [v,t] of [['standard','Standard'],['immersion','Immersion'],['cinema','Cinéma']])modes.add(new Option(t,v));
-  modes.dataset.control='mode';modes.addEventListener('change',()=>{revealed=false;set('desktop',modes.value);});bar.append(modes);
-  const profiles=document.createElement('select');profiles.setAttribute('aria-label','Profil chromatique');
-  for(const [v,t] of [['glacier','Glacier'],['ghost','Ghost'],['inferno','Inferno'],['eclipse','Eclipse']])profiles.add(new Option(t,v));
-  profiles.dataset.control='profile';profiles.addEventListener('change',()=>set('profile',profiles.value));bar.append(profiles);
-  const button=(name,action)=>{const x=document.createElement('button');x.type='button';x.textContent=name;x.addEventListener('click',action);bar.append(x);return x;};
-  const toggle=button('Outils',()=>{revealed=!revealed;desktop();});toggle.dataset.control='reveal';
-  button('Retour',()=>{revealed=false;set('desktop','standard');});
-  document.body.append(bar);
+ const b=document.body, enabled=get('enabled'), cinema=enabled&&get('desktop')==='cinema';
+ b.dataset.anarchyDesktop=cinema?'cinema':'standard';
+ let button=document.getElementById('anarchy-desktop');
+ if(!enabled){button?.remove();return;}
+ if(!button){
+  button=document.createElement('button');button.id='anarchy-desktop';button.type='button';
+  button.addEventListener('click',toggle);b.append(button);
  }
- bar.querySelector('[data-control=mode]').value=mode;
- bar.querySelector('[data-control=profile]').value=get('profile');
- const toggle=bar.querySelector('[data-control=reveal]');toggle.hidden=mode==='standard';toggle.setAttribute('aria-pressed',String(revealed));toggle.textContent=revealed?'Masquer':'Outils';
+ button.textContent=cinema?'Standard':'Cinématique';
+ button.title=button.textContent+' — Alt + Maj + I';
+ button.setAttribute('aria-label',cinema?'Revenir au mode standard':'Activer le mode cinématique');
+ button.setAttribute('aria-pressed',String(cinema));
+}
+function markSheet(app,html){
+ const actor=app.actor??app.document??app.object;
+ if(actor?.documentName!=='Actor')return;
+ const root=html instanceof HTMLElement?html:html?.[0]??app.element?.[0]??app.element;
+ if(root instanceof HTMLElement)root.classList.add('anarchy-actor-sheet');
 }
 function apply(){
  const b=document.body;
@@ -37,12 +31,13 @@ function apply(){
  b.classList.toggle('anarchy-clean',game.settings.get(ID,'clean'));
  b.style.setProperty('--anarchy-opacity',String(game.settings.get(ID,'opacity')));
  b.style.setProperty('--anarchy-halo',String(game.settings.get(ID,'halo')/100));
+ b.classList.toggle('anarchy-character',get('character'));
  desktop();
 }
 Hooks.once('init',()=>{
  const settings={
- desktop:{name:'Mode affichage',type:String,choices:{standard:'Standard',immersion:'Immersion',cinema:'Cinéma'},default:'standard'},
- hideMacros:{name:'Masquer la barre de macros en immersion',type:Boolean,default:true},
+ desktop:{name:'Mode affichage',type:String,choices:{standard:'Standard',cinema:'Cinématique'},default:'standard'},
+ character:{name:'Character Experience — fiches modernisées',type:Boolean,default:true},
  enabled:{name:'Activer Neon Profiles',type:Boolean,default:true},
  profile:{name:'Profil chromatique',type:String,choices:{glacier:'Glacier — Bleu électrique',ghost:'Ghost — Vert acide',inferno:'Inferno — Orange incandescent',eclipse:'Eclipse — Violet ultraviolet'},default:'glacier'},
  intensity:{name:'Intensité chromatique',type:String,choices:{subtle:'Discrète',normal:'Standard',strong:'Intense'},default:'normal'},
@@ -52,11 +47,15 @@ Hooks.once('init',()=>{
  motion:{name:'Transitions visuelles',type:Boolean,default:false}};
  for(const [key,data] of Object.entries(settings)) game.settings.register(ID,key,{scope:'client',config:true,...data,onChange:apply});
 });
+
+Hooks.on('renderActorSheet',markSheet);
+Hooks.on('renderApplicationV2',markSheet);
 Hooks.once('ready',()=>{
  apply();
+ if(get('desktop')==='immersion')set('desktop','standard');
  document.addEventListener('keydown',e=>{
   if(e.code==='KeyI'&&e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!e.target?.closest?.('input,textarea,select,[contenteditable=true]')&&get('enabled')){
-   e.preventDefault();revealed=false;set('desktop',get('desktop')==='standard'?'immersion':'standard');
+   e.preventDefault();toggle();
   }
  });
 });
