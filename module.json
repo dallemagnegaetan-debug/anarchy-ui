@@ -1,8 +1,8 @@
 {
   "id": "anarchy-ui",
   "title": "Anarchy UI — Character Experience",
-  "description": "Profils néon, bouton cinématique unique et modernisation graphique des fiches de personnages.",
-  "version": "0.4.0",
+  "description": "Profils néon, bouton cinématique unique et modernisation graphique des fiches de personnages. Diagnostic graphique local réservé au MJ.",
+  "version": "0.4.1",
   "compatibility": {
     "minimum": "14"
   },
