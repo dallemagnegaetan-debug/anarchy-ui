@@ -1,0 +1,14 @@
+body.anarchy-chromatic { --a-bg: 16,23,34; --a-panel:#1c2938; --a-text:#e5edf5; --a-muted:#a8bacb; --a-accent:#55dce4; --a-line:#35515f; --a-glow:0 0 8px #55dce425; }
+body.anarchy-chromatic[data-anarchy-intensity="subtle"] { --a-accent:#9bbdc7; --a-glow:none; --a-line:#394955; }
+body.anarchy-chromatic[data-anarchy-intensity="strong"] { --a-accent:#62f5ff; --a-glow:0 0 14px #55dce450; --a-line:#42858e; }
+body.anarchy-chromatic :is(.application,.app.window-app) { border:1px solid var(--a-line); border-radius:8px; box-shadow:0 8px 26px #0008,var(--a-glow); }
+body.anarchy-chromatic :is(.application,.app.window-app) > .window-header { background:linear-gradient(110deg,#182637,#101722); color:var(--a-text); border-bottom:1px solid var(--a-line); }
+body.anarchy-chromatic :is(.application,.app.window-app) > .window-header .window-title { color:var(--a-accent); letter-spacing:.045em; }
+body.anarchy-chromatic :is(#sidebar,#hotbar,#controls) { --color-border-highlight:var(--a-accent); --color-shadow-highlight:var(--a-accent); }
+body.anarchy-chromatic #sidebar { background:rgba(var(--a-bg),var(--anarchy-opacity,.95)); border:1px solid var(--a-line); color:var(--a-text); }
+body.anarchy-chromatic :is(#sidebar-tabs,#hotbar,#controls) :is(button,.control,.macro,.scene-control,.tool) { border-color:var(--a-line); }
+body.anarchy-chromatic :is(#sidebar-tabs,#hotbar,#controls) :is(button,.control,.macro,.scene-control,.tool):is(:hover,.active,[aria-pressed="true"]) { border-color:var(--a-accent); box-shadow:var(--a-glow); }
+body.anarchy-chromatic #chat-log .chat-message { border:1px solid var(--a-line); border-radius:6px; }
+body.anarchy-chromatic #chat-log .chat-message .message-header { border-bottom:1px solid var(--a-line); }
+body.anarchy-chromatic :is(#sidebar,#hotbar,#controls,.window-header) :focus-visible { outline:2px solid var(--a-accent); outline-offset:2px; }
+@media (prefers-reduced-motion:no-preference) { body.anarchy-chromatic.anarchy-motion :is(#sidebar-tabs,#hotbar,#controls) :is(button,.control,.macro,.scene-control,.tool) { transition:box-shadow .16s ease,border-color .16s ease; } }
