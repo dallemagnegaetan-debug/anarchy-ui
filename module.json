@@ -1,0 +1,23 @@
+{
+  "id": "anarchy-ui",
+  "title": "Anarchy UI — Chromatic Interface",
+  "description": "Thème graphique réversible pour Foundry VTT.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14"
+  },
+  "esmodules": [
+    "ui.js"
+  ],
+  "styles": [
+    "ui.css"
+  ],
+  "authors": [
+    {
+      "name": "Anarchy 2080"
+    }
+  ],
+  "url": "https://github.com/dallemagnegaetan-debug/anarchy-ui",
+  "manifest": "https://raw.githubusercontent.com/dallemagnegaetan-debug/anarchy-ui/main/module.json",
+  "download": "https://github.com/dallemagnegaetan-debug/anarchy-ui/archive/refs/heads/main.zip"
+}
