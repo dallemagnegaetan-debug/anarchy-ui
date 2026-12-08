@@ -49,3 +49,79 @@ body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) 
 body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.items-list,.inventory-list) .item {border-bottom:1px solid #29313a;}
 body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.items-list,.inventory-list) .item:hover {background-color:rgba(var(--a-rgb),.06);}
 body.anarchy-chromatic.anarchy-character :is(.anarchy-actor-sheet,.sheet.actor) :is(.items-list,.inventory-list) .item img {border-radius:3px;}
+
+/* Native SRA2 adapter — 0.4.2. No layout or actor data changes. */
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor, body.anarchy-chromatic.anarchy-character .sra2.sheet.actor form {
+ --sr-ui-color:rgba(var(--a-rgb),.85);
+ --sr-header-border:var(--a-accent);
+ --sr-window-header-border:var(--a-line);
+ --sr-ui-border-color:rgba(var(--a-rgb),.35);
+ --sr-ui-color-active:var(--a-accent);
+ --sr-ui-border-color-active:var(--a-accent);
+ --sr-ui-bg-color:#101419;
+ --sr-ui-bg-color-dark:#080a0d;
+ --sr-ui-bg-color-hover:#1b222a;
+ --sr-ui-bg-color-active:#202a32;
+ --sr-text-color-light:var(--a-text);
+ --sr-text-color-grey:var(--a-muted);
+ --sr-font-body:system-ui,sans-serif;
+ --sr-font-title:system-ui,sans-serif;
+ --color-text-dark-primary:var(--a-text);
+ --color-text-dark-secondary:var(--a-muted);
+ --color-form-label:var(--a-muted);
+ --color-select-option-bg:#101419;
+ --color-scheme:dark;
+ color-scheme:dark;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor > .window-content {
+ background:#080a0d!important;
+ color:var(--a-text);
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor form {
+ background-color:#080a0d;
+ background-image:none;
+ color:var(--a-text);
+ font-family:system-ui,sans-serif;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor .sheet-header {
+ background:linear-gradient(120deg,#151b21,#080a0d)!important;
+ border-bottom:1px solid var(--a-line);
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.header-fields,.avatar-section,.name,.charname) {
+ font-family:system-ui,sans-serif;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.name,.charname) input {
+ color:var(--a-accent);
+ font-weight:650;
+ letter-spacing:.025em;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.sheet-tabs,.tabs) {
+ background:#101419;
+ border-bottom:1px solid var(--a-line);
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.sheet-tabs,.tabs) :is(.active,[aria-selected=true]) {
+ background-color:rgba(var(--a-rgb),.09);
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.section-header,.items-header) {
+ background:#151b21;
+ border-bottom:1px solid var(--a-line);
+ letter-spacing:.035em;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.profile-img,.portrait,.avatar-section img) {
+ border:1px solid var(--a-line);
+ border-radius:5px;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {
+ color:var(--a-text);
+ background-color:#11171d;
+ border-color:#39434c;
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(input,select,textarea):focus {
+ border-color:var(--a-accent);
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.items-list,.inventory-list) .item:nth-child(even) {
+ background-color:rgba(255,255,255,.025);
+}
+body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.items-list,.inventory-list) .item:hover {
+ background-color:rgba(var(--a-rgb),.07);
+}
