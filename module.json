@@ -1,8 +1,8 @@
 {
   "id": "anarchy-ui",
-  "title": "Anarchy UI — Immersive Desktop",
-  "description": "Profils néon individuels, modes Standard, Immersion et Cinéma pour Foundry VTT.",
-  "version": "0.3.0",
+  "title": "Anarchy UI — Character Experience",
+  "description": "Profils néon, bouton cinématique unique et modernisation graphique des fiches de personnages.",
+  "version": "0.4.0",
   "compatibility": {
     "minimum": "14"
   },
