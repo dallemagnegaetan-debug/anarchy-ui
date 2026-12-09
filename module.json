@@ -2,7 +2,7 @@
   "id": "anarchy-ui",
   "title": "Anarchy UI — Runner HUD",
   "description": "Profils néon, fiches SRA2, mode cinématique et HUD personnel en lecture seule.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "compatibility": {
     "minimum": "14"
   },
