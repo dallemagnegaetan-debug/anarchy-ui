@@ -125,3 +125,16 @@ body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.items-list,.inve
 body.anarchy-chromatic.anarchy-character .sra2.sheet.actor :is(.items-list,.inventory-list) .item:hover {
  background-color:rgba(var(--a-rgb),.07);
 }
+
+/* Runner HUD — local, read-only actor identity */
+#anarchy-runner-hud{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:65;display:flex;align-items:center;gap:12px;padding:8px 12px;background:linear-gradient(120deg,#080b10,#121a22);border:1px solid var(--a-accent,#00d9ff);border-radius:8px;color:#e5edf5;box-shadow:0 0 16px rgba(var(--a-rgb,0,217,255),.18);max-width:calc(100vw - 32px);font:13px system-ui,sans-serif;pointer-events:auto}
+#anarchy-runner-hud .runner-portrait{width:48px;height:48px;object-fit:cover;border:1px solid var(--a-accent);border-radius:5px}
+#anarchy-runner-hud .runner-info{min-width:100px;max-width:200px;overflow:hidden}
+#anarchy-runner-hud .runner-kicker{font-size:10px;letter-spacing:1.5px;color:var(--a-accent)}
+#anarchy-runner-hud .runner-name{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#anarchy-runner-hud .runner-actions{display:flex;gap:5px}
+#anarchy-runner-hud button{width:auto;min-width:0;padding:5px 9px;background:#111a23;color:var(--a-accent);border:1px solid var(--a-line);border-radius:4px;font:12px system-ui;cursor:pointer}
+#anarchy-runner-hud button:focus-visible{outline:2px solid var(--a-accent)}
+#anarchy-runner-hud.runner-collapsed .runner-portrait,#anarchy-runner-hud.runner-collapsed .runner-action:not(:last-child){display:none}
+body[data-anarchy-desktop=cinema] #anarchy-runner-hud{bottom:18px}
+@media(max-width:700px){#anarchy-runner-hud{gap:5px;padding:5px;bottom:110px}#anarchy-runner-hud .runner-portrait{width:32px;height:32px}#anarchy-runner-hud .runner-info{min-width:60px;max-width:100px}#anarchy-runner-hud button{padding:4px}}

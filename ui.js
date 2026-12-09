@@ -1,3 +1,4 @@
+import {refreshHUD} from './runner-hud.js';
 const ID='anarchy-ui';
 const get=k=>game.settings.get(ID,k);
 const set=(k,v)=>game.settings.set(ID,k,v).catch(e=>{console.error(ID,e);ui.notifications.error("Anarchy UI : réglage non enregistré.");});
@@ -33,6 +34,7 @@ function apply(){
  b.style.setProperty('--anarchy-halo',String(game.settings.get(ID,'halo')/100));
  b.classList.toggle('anarchy-character',get('character'));
  desktop();
+ refreshHUD();
 }
 Hooks.once('init',()=>{
  const settings={
