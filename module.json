@@ -2,7 +2,7 @@
   "id": "anarchy-ui",
   "title": "Anarchy UI — Runner HUD",
   "description": "Profils néon, mode cinématique, Runner HUD et raccourcis vers les jets natifs SRA2.",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "compatibility": {
     "minimum": "14"
   },
