@@ -1,3 +1,4 @@
+import {refreshLiving} from './living-scenes.js';
 import {refreshHUD} from './runner-hud.js';
 const ID='anarchy-ui';
 const get=k=>game.settings.get(ID,k);
@@ -35,6 +36,7 @@ function apply(){
  b.classList.toggle('anarchy-character',get('character'));
  desktop();
  refreshHUD();
+ refreshLiving();
 }
 Hooks.once('init',()=>{
  const settings={
